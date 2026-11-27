@@ -1,0 +1,70 @@
+2f\n", s[i].total);
+        printf("Average Marks: %.2f\n", s[i].average);
+    }
+}
+
+void searchStudent(struct Student s[], int count)
+{
+    int roll, i, found = 0;
+
+    printf("Enter roll number to search: ");
+    scanf("%d", &roll);
+
+    for(i = 0; i < count; i++)
+    {
+        if(s[i].roll == roll)
+        {
+            printf("\nStudent Found!\n");
+            printf("Name: %s\n", s[i].name);
+            printf("Total Marks: %.2f\n", s[i].total);
+            printf("Average Marks: %.2f\n", s[i].average);
+            found = 1;
+            break;
+        }
+    }
+
+    if(found == 0)
+    {
+        printf("Student not found.\n");
+    }
+}
+
+void saveFile(struct Student s[], int count)
+{
+    FILE *fp;
+
+    fp = fopen("students.dat", "wb");
+
+    if(fp == NULL)
+    {
+        printf("File could not be opened.\n");
+        return;
+    }
+
+    fwrite(&count, sizeof(int), 1, fp);
+    fwrite(s, sizeof(struct Student), count, fp);
+
+    fclose(fp);
+
+    printf("Records saved successfully.\n");
+}
+
+void retrieveFile(struct Student s[], int *count)
+{
+    FILE *fp;
+
+    fp = fopen("students.dat", "rb");
+
+    if(fp == NULL)
+    {
+        printf("File not found.\n");
+        return;
+    }
+
+    fread(count, sizeof(int), 1, fp);
+    fread(s, sizeof(struct Student), *count, fp);
+
+    fclose(fp);
+
+    printf("Records retrieved successfully.\n");
+}
